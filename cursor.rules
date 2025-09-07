@@ -1,0 +1,55 @@
+# BabyCryNet Project - Personalized Baby Sound Classification
+
+# 1. Data Collection
+- Record audio clips from the baby (cries, coos, babbles, laughter).
+- Label each clip with context/meaning (e.g., hungry, sleepy, playful, pain).
+- Keep clips short (2–5 seconds).
+- Aim for at least 50–100 clips per class.
+
+# 2. Data Preprocessing
+- Segment audio into clips if needed.
+- Convert each clip to mel-spectrogram using librosa.
+- Save spectrograms or raw waveforms for model input.
+
+# 3. Model Selection
+- Use a pretrained audio model:
+  - Recommended: YAMNet (TensorFlow) for embeddings + custom classifier.
+  - Alternative: Wav2Vec2 (PyTorch) if preferred.
+- Plan to fine-tune the pretrained model on your labeled baby dataset.
+
+# 4. Data Augmentation (Optional but Recommended)
+- Slight pitch shifts.
+- Time stretching.
+- Adding small background noise.
+- Goal: expand dataset and improve model generalization.
+
+# 5. Training
+- Split dataset: 80% train / 20% validation.
+- For YAMNet:
+  - Extract embeddings from waveform using the pretrained model.
+  - Average embeddings over time frames.
+  - Train a small Dense classifier on top of embeddings.
+- Use loss function: sparse_categorical_crossentropy.
+- Optimizer: Adam.
+- Monitor validation accuracy.
+
+# 6. Inference / Prototype
+- Input: new baby audio clip.
+- Process: waveform → embeddings → classifier → output label.
+- Output: predicted label with confidence score.
+
+# 7. Evaluation
+- Test on held-out clips not seen during training.
+- Analyze misclassifications and refine:
+  - Adjust augmentation
+  - Collect more data if needed
+
+# 8. Future Extensions
+- Pattern discovery: use unsupervised learning (clustering) to discover natural cry categories.
+- Add multimodal features: gestures or facial expressions.
+- Generalize model for multiple babies.
+
+# Notes
+- One baby dataset will produce a personalized model.
+- Larger datasets are needed for a generalized baby sound classifier.
+- Keep track of data privacy and ethical considerations when recording infants.
